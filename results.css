@@ -1,0 +1,124 @@
+body {
+    background-color: #0d0d0d;
+    color: #e0e0e0;
+    font-family: 'Noto Sans JP', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+}
+
+h1 {
+    font-size: 2.2em;
+    margin-bottom: 20px;
+}
+
+.results-container {
+    width: 80%;
+    min-width: 800px;
+    max-width: 1000px;
+    height: 75vh; /* 変更：画面の高さの85%をコンテナの高さに設定 */
+    display: flex; /* 追加：Flexboxレイアウトを有効化 */
+    flex-direction: column; /* 追加：子要素を縦方向に並べる */
+    justify-content: space-between; /* 追加：子要素を均等な間隔で配置 */
+}
+
+.winner-card {
+    background-color: #2a2a2a;
+    border: 5px solid #505050;
+    border-radius: 8px;
+    padding: 6px;
+    height: 15%;
+    min-width: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5em;
+    position: relative;
+}
+.winner-rank {
+    color: white;
+    font-size: 1.5em;
+    font-weight: bold;
+    width: 16%;
+    min-width: 80px;
+    border-radius: 8px;
+    justify-content: center;
+    text-align: center;
+    position: absolute;      /* 変更：通常のレイアウトから切り離す */
+    left: 2%;              /* 追加：カード左端からの位置を指定 */
+    top: 50%;                /* 追加：垂直中央揃えのため */
+    transform: translateY(-50%); /* 追加：垂直中央揃えのため */
+}
+.winner-details {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.winner-name {
+    font-size: 1.6em;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.winner-affiliation {
+    font-size: 0.8em;
+}
+
+/* Red */
+.winner-rank.rank-red {
+    background-color: #e74c3c; /* 背景色を変更 */
+}
+
+/* Blue */
+.winner-rank.rank-blue {
+    background-color: #3498db; /* 背景色を変更 */
+}
+
+/* Yellow */
+.winner-rank.rank-yellow {
+    background-color: #ffbb00; /* 背景色を変更 */
+}
+
+/* Green */
+.winner-rank.rank-green {
+    background-color: #2ecc71; /* 背景色を変更 */
+}
+
+/* カードのスライドインアニメーション */
+@keyframes slideInFromLeft {
+    0% {
+        transform: translateX(-100%); /* 左画面外から */
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0); /* 通常位置へ */
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutToRight {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* アニメーション適用時のカードのスタイル */
+.winner-card.slide-in {
+    animation: slideInFromLeft 0.5s ease-out forwards; /* 0.5秒かけてスライド、最後に状態を維持 */
+}
+
+.winner-card.slide-out {
+    animation: slideOutToRight 0.5s ease-out forwards;
+}
+
+.winner-card.hide {
+    opacity: 0;
+}
